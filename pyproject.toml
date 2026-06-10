@@ -1,0 +1,59 @@
+[project]
+name = "data-forge"
+version = "0.1.0"
+description = "Attach semantic search to any SQLite database"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+    {name = "rhythm493"},
+]
+
+dependencies = [
+    "typer>=0.15",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "sqlite-vec>=0.1",
+    "sentence-transformers>=3.0",
+]
+
+[project.optional-dependencies]
+google = ["google-genai>=1.0"]
+openai = ["openai>=1.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+data-forge = "data_forge.cli.app:app"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "ARG"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/data_forge/cli/*.py" = ["B008", "B007", "B905"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+disallow_any_unimported = false
+disallow_any_expr = false
+disallow_any_decorated = false
+disallow_any_generics = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=data_forge --cov-report=term-missing"
